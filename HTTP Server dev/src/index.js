@@ -1,25 +1,54 @@
-// Write your code here
-
 const http = require("http");
-
-// Create server and implement route handling
-// Your implementation should:
-// 1. Handle GET requests
-// 2. Route requests based on URL path
-// 3. Return appropriate JSON responses
-// 4. Use correct HTTP status codes
-
-const server = http.createServer((req, res) => {
-    // Set Content-Type header
-    res.setHeader("Content-Type", "application/json");
-
-    // TODO: Implement your GET route handling logic here
-});
 
 const PORT = 3000;
 
-server.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+const server = http.createServer((req, res) => {
+    res.setHeader("Content-Type", "application/json");
+
+    if (req.method === "GET") {
+
+    
+        if (req.url === "/") {
+            res.statusCode = 200;
+            res.end(JSON.stringify({
+                message: "Welcome to Home"
+            }));
+        }
+
+    
+        else if (req.url === "/api/data") {
+            res.statusCode = 200;
+            res.end(JSON.stringify({
+                data: [1, 2, 3, 4, 5]
+            }));
+        }
+
+    
+        else if (req.url === "/about") {
+            res.statusCode = 200;
+            res.end(JSON.stringify({
+                message: "About Page"
+            }));
+        }
+
+    
+        else {
+            res.statusCode = 404;
+            res.end(JSON.stringify({
+                error: "Not Found"
+            }));
+        }
+
+    } else {
+
+        res.statusCode = 405;
+        res.end(JSON.stringify({
+            error: "Method Not Allowed"
+        }));
+    }
 });
 
-module.exports = server;
+
+server.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+});
