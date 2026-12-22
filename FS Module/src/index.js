@@ -12,4 +12,8 @@ const data = fs.readFileSync(inputPath, "utf8").split("\n")
     return `${name} - ${marks>=40 ? "PASS" : "FAIL"}`
 })
 
+<<<<<<< Updated upstream
 fs.writeFileSync(outputPath, result.join("\n"));
+=======
+fs.writeFileSync(outputPath, result.join("\n"));
+>>>>>>> Stashed changes
